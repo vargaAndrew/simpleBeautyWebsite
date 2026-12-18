@@ -61,7 +61,8 @@ if (reviewCarousel) {
     const status = reviewCarousel.querySelector('.reviews__status');
     const previousButton = reviewCarousel.querySelector('.reviews__previous');
     const nextButton = reviewCarousel.querySelector('.reviews__next');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const prefersReducedMotion = typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let currentIndex = 0;
     let autoplayTimer = null;
@@ -113,7 +114,7 @@ if (reviewCarousel) {
 
     function scheduleAutoplay(delay = autoplayInterval) {
         window.clearTimeout(autoplayTimer);
-        if (prefersReducedMotion.matches) {
+        if (prefersReducedMotion) {
             autoplayTimer = null;
             return;
         }
@@ -130,22 +131,9 @@ if (reviewCarousel) {
     }
 
     function bindReviewControl(button, direction) {
-        let lastTouchActivation = 0;
-
-        button.addEventListener('touchend', event => {
-            const touch = event.changedTouches[0];
-            const bounds = button.getBoundingClientRect();
-
-            if (touch.clientX < bounds.left || touch.clientX > bounds.right
-                || touch.clientY < bounds.top || touch.clientY > bounds.bottom) return;
-
-            event.preventDefault();
-            lastTouchActivation = Date.now();
-            changeReviewBy(direction);
-        }, { passive: false });
+        if (!button) return;
 
         button.addEventListener('click', () => {
-            if (Date.now() - lastTouchActivation < 800) return;
             changeReviewBy(direction);
         });
     }
@@ -186,4 +174,8 @@ if (reviewCarousel) {
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(updateReviewSlidesHeight);
     }
+
+    status.textContent = prefersReducedMotion
+        ? 'JS OK - Reduce'
+        : 'JS OK - Auto';
 }
