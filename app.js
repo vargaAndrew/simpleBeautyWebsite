@@ -1,4 +1,4 @@
-const menu = document.querySelector('#mobile-menu'); //so its target the mobile-menu id element (#menas id)
+const menu = document.querySelector('#mobile-menu');
 const menuLinks = document.querySelector('.navbar__menu');
 
 function closeMobileMenu() {
@@ -43,8 +43,10 @@ document.querySelectorAll('.navbar__links').forEach(link => {
 // FAQ accordion behavior
 document.addEventListener('DOMContentLoaded', function() {
     const faqItems = document.querySelectorAll('.faq-item');
+
     faqItems.forEach(item => {
         const btn = item.querySelector('.faq-question');
+
         btn.addEventListener('click', () => {
             const isOpen = item.classList.toggle('open');
             btn.setAttribute('aria-expanded', isOpen);
@@ -53,14 +55,18 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Review carousel behavior
-const reviewCarousel = document.querySelector('#reviews-carousel');
+// Function scope for compatibility with older Safari versions.
+function initReviewCarousel() {
+    const reviewCarousel = document.querySelector('#reviews-carousel');
 
-if (reviewCarousel) {
+    if (!reviewCarousel) return;
+
     const slides = [...reviewCarousel.querySelectorAll('.review-card')];
     const reviewSlides = reviewCarousel.querySelector('.reviews__slides');
     const status = reviewCarousel.querySelector('.reviews__status');
     const previousButton = reviewCarousel.querySelector('.reviews__previous');
     const nextButton = reviewCarousel.querySelector('.reviews__next');
+
     const prefersReducedMotion = typeof window.matchMedia === 'function'
         && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -69,10 +75,12 @@ if (reviewCarousel) {
     let reviewResizeFrame = null;
     let touchStartX = null;
     let touchStartY = null;
+
     const autoplayInterval = 6000;
     const manualChangeDelay = 10000;
     const swipeThreshold = 40;
 
+    // Calculate the maximum slide height.
     function updateReviewSlidesHeight() {
         if (!reviewSlides) return;
 
@@ -89,9 +97,13 @@ if (reviewCarousel) {
             slide.style.width = '100%';
             slide.style.visibility = 'hidden';
 
-            maxHeight = Math.max(maxHeight, slide.getBoundingClientRect().height);
+            maxHeight = Math.max(
+                maxHeight,
+                slide.getBoundingClientRect().height
+            );
 
             slide.hidden = wasHidden;
+
             if (originalStyle === null) {
                 slide.removeAttribute('style');
             } else {
@@ -99,11 +111,15 @@ if (reviewCarousel) {
             }
         });
 
-        reviewSlides.style.setProperty('--review-slides-height', `${Math.ceil(maxHeight)}px`);
+        reviewSlides.style.setProperty(
+            '--review-slides-height',
+            `${Math.ceil(maxHeight)}px`
+        );
     }
 
+    // Display the selected review.
     function showReview(index) {
-        currentIndex = (index + slides.length) % slides.length; 
+        currentIndex = (index + slides.length) % slides.length;
 
         slides.forEach((slide, slideIndex) => {
             slide.hidden = slideIndex !== currentIndex;
@@ -112,8 +128,10 @@ if (reviewCarousel) {
         status.textContent = `${currentIndex + 1} / ${slides.length}`;
     }
 
+    // Automatic review switching.
     function scheduleAutoplay(delay = autoplayInterval) {
         window.clearTimeout(autoplayTimer);
+
         if (prefersReducedMotion) {
             autoplayTimer = null;
             return;
@@ -125,11 +143,13 @@ if (reviewCarousel) {
         }, delay);
     }
 
+    // Manual review switching.
     function changeReviewBy(direction) {
         showReview(currentIndex + direction);
         scheduleAutoplay(manualChangeDelay);
     }
 
+    // Navigation buttons.
     function bindReviewControl(button, direction) {
         if (!button) return;
 
@@ -141,38 +161,56 @@ if (reviewCarousel) {
     bindReviewControl(previousButton, -1);
     bindReviewControl(nextButton, 1);
 
+    // Touch swipe: starting position.
     reviewCarousel.addEventListener('touchstart', event => {
         const touch = event.changedTouches[0];
+
         touchStartX = touch.clientX;
         touchStartY = touch.clientY;
     }, { passive: true });
 
+    // Touch swipe: ending position.
     reviewCarousel.addEventListener('touchend', event => {
         if (touchStartX === null || touchStartY === null) return;
 
         const touch = event.changedTouches[0];
+
         const horizontalDistance = touch.clientX - touchStartX;
         const verticalDistance = touch.clientY - touchStartY;
+
         touchStartX = null;
         touchStartY = null;
 
-        if (Math.abs(horizontalDistance) < swipeThreshold
-            || Math.abs(horizontalDistance) <= Math.abs(verticalDistance)) return;
+        if (
+            Math.abs(horizontalDistance) < swipeThreshold
+            || Math.abs(horizontalDistance) <= Math.abs(verticalDistance)
+        ) {
+            return;
+        }
 
         showReview(currentIndex + (horizontalDistance < 0 ? 1 : -1));
         scheduleAutoplay(manualChangeDelay);
     }, { passive: true });
 
+    // Update slide height when the window is resized.
     window.addEventListener('resize', () => {
         window.cancelAnimationFrame(reviewResizeFrame);
-        reviewResizeFrame = window.requestAnimationFrame(updateReviewSlidesHeight);
+
+        reviewResizeFrame = window.requestAnimationFrame(
+            updateReviewSlidesHeight
+        );
     });
+
+    // Initialize the review carousel.
     updateReviewSlidesHeight();
     showReview(0);
     scheduleAutoplay();
 
+    // Recalculate the height after fonts have loaded.
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(updateReviewSlidesHeight);
     }
-
 }
+
+// Start the review carousel.
+initReviewCarousel();
