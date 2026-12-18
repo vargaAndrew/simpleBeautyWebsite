@@ -7,8 +7,14 @@
     letter-spacing: 0.02em;
 }
 
+html {
+    background-color: #FAF7F2;
+    overscroll-behavior-x: none;
+}
+
 html, body {
-    overflow-x: hidden;
+    overflow-x: hidden; /* régebbi böngészők tartaléka */
+    overflow-x: clip;
     scroll-behavior: auto;
 }
 
@@ -1202,7 +1208,9 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
 }
 
@@ -1573,8 +1581,29 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
+}
+
+.facecare-page .facecare__hero,
+.blog-page .blog__hero,
+.gyik-page .gyik__hero,
+.face-massage-page .face-massage__hero,
+.waxing-page .waxing__hero,
+.eyelash-page .eyelash__hero,
+.makeup-page .makeup__hero,
+.eyebrow-page .eyebrow__hero,
+.facecare-page .rolam__values,
+.blog-page .rolam__values,
+.gyik-page .rolam__values,
+.face-massage-page .rolam__values,
+.waxing-page .rolam__values,
+.eyelash-page .rolam__values,
+.makeup-page .rolam__values,
+.eyebrow-page .rolam__values {
+    background: transparent;
 }
 
 .facecare__hero--title {
@@ -1803,7 +1832,9 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
 }
 
@@ -2024,7 +2055,9 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
 }
 
@@ -2240,7 +2273,9 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
 }
 
@@ -2458,7 +2493,9 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
 }
 
@@ -2682,7 +2719,9 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
 }
 
@@ -2948,7 +2987,9 @@ html, body {
     height: 100vh;
     height: 100lvh;
     z-index: -1;
-    background: url("images/leafShadow.jpg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(209, 194, 163, 0.85), rgba(209, 194, 163, 0.85)),
+        url("images/leafShadow.jpg") center / cover no-repeat;
     pointer-events: none;
 }
 
