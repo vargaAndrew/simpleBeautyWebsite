@@ -124,15 +124,34 @@ if (reviewCarousel) {
         }, delay);
     }
 
-    previousButton.addEventListener('click', () => {
-        showReview(currentIndex - 1);
+    function changeReviewBy(direction) {
+        showReview(currentIndex + direction);
         scheduleAutoplay(manualChangeDelay);
-    });
+    }
 
-    nextButton.addEventListener('click', () => {
-        showReview(currentIndex + 1);
-        scheduleAutoplay(manualChangeDelay);
-    });
+    function bindReviewControl(button, direction) {
+        let lastTouchActivation = 0;
+
+        button.addEventListener('touchend', event => {
+            const touch = event.changedTouches[0];
+            const bounds = button.getBoundingClientRect();
+
+            if (touch.clientX < bounds.left || touch.clientX > bounds.right
+                || touch.clientY < bounds.top || touch.clientY > bounds.bottom) return;
+
+            event.preventDefault();
+            lastTouchActivation = Date.now();
+            changeReviewBy(direction);
+        }, { passive: false });
+
+        button.addEventListener('click', () => {
+            if (Date.now() - lastTouchActivation < 800) return;
+            changeReviewBy(direction);
+        });
+    }
+
+    bindReviewControl(previousButton, -1);
+    bindReviewControl(nextButton, 1);
 
     reviewCarousel.addEventListener('touchstart', event => {
         const touch = event.changedTouches[0];

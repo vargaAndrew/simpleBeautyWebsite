@@ -937,6 +937,8 @@ html, body {
 }
 
 .reviews__controls button {
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.45rem 0.8rem;
     border: 1px solid #5C4A3A;
     background: transparent;
