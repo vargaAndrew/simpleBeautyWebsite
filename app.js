@@ -175,7 +175,4 @@ if (reviewCarousel) {
         document.fonts.ready.then(updateReviewSlidesHeight);
     }
 
-    status.textContent = prefersReducedMotion
-        ? 'JS OK - Reduce'
-        : 'JS OK - Auto';
 }
