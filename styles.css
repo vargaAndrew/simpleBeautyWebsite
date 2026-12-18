@@ -942,6 +942,7 @@ html, body {
     background: transparent;
     color: #2C2218;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 .reviews__controls button:focus-visible {

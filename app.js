@@ -66,8 +66,11 @@ if (reviewCarousel) {
     let currentIndex = 0;
     let autoplayTimer = null;
     let reviewResizeFrame = null;
+    let touchStartX = null;
+    let touchStartY = null;
     const autoplayInterval = 6000;
     const manualChangeDelay = 10000;
+    const swipeThreshold = 40;
 
     function updateReviewSlidesHeight() {
         if (!reviewSlides) return;
@@ -131,12 +134,37 @@ if (reviewCarousel) {
         scheduleAutoplay(manualChangeDelay);
     });
 
+    reviewCarousel.addEventListener('touchstart', event => {
+        const touch = event.changedTouches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+    }, { passive: true });
+
+    reviewCarousel.addEventListener('touchend', event => {
+        if (touchStartX === null || touchStartY === null) return;
+
+        const touch = event.changedTouches[0];
+        const horizontalDistance = touch.clientX - touchStartX;
+        const verticalDistance = touch.clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+
+        if (Math.abs(horizontalDistance) < swipeThreshold
+            || Math.abs(horizontalDistance) <= Math.abs(verticalDistance)) return;
+
+        showReview(currentIndex + (horizontalDistance < 0 ? 1 : -1));
+        scheduleAutoplay(manualChangeDelay);
+    }, { passive: true });
+
     window.addEventListener('resize', () => {
         window.cancelAnimationFrame(reviewResizeFrame);
         reviewResizeFrame = window.requestAnimationFrame(updateReviewSlidesHeight);
     });
-    document.fonts.ready.then(updateReviewSlidesHeight);
     updateReviewSlidesHeight();
     showReview(0);
     scheduleAutoplay();
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateReviewSlidesHeight);
+    }
 }
