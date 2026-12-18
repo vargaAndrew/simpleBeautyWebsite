@@ -1382,17 +1382,7 @@ html, body {
     }
 }
 
-
 /* Services Page */
-.services-page {
-    /*background-color: #D1C2A3;*/
-    background-image: url('images/stock10.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-}
-
 .services__hero {
     display: flex;
     align-items: center;
@@ -1553,10 +1543,7 @@ html, body {
 }
 
 /* Page Transition Animation */
-.services-page,
-.blog-page,
-.aboutme-page,
-.contact-page {
+.blog-page {
     animation: pageReveal 0.4s ease both;
 }
 
